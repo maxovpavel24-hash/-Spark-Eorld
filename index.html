@@ -1,512 +1,645 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPARK WORLD — Minecraft 1.21.4</title>
-  <!-- Подключаем Tailwind CSS для адаптивной сетки и удобной компоновки -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Подключаем шрифт Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
+  <title>SPARK WORLD 1.21.4</title>
   <style>
     :root {
-      --bg-deep: #060916;
-      --bg-mid: #0b1128;
-      --bg-violet: #161033;
-      --card-bg: rgba(13, 19, 44, 0.88);
-      --card-bg-2: rgba(18, 22, 54, 0.92);
-      --text-main: #f3f6ff;
-      --text-muted: #9aa7cc;
-      --gold: #ffd43b;
-      --gold-amber: #ffaa00;
-      --cyan: #38bdf8;
-      --violet: #a855f7;
+      --bg-deep: #060914;
+      --bg-mid: #0b1124;
+      --card-bg: rgba(11, 17, 36, 0.92);
+      --card-inner: rgba(16, 25, 52, 0.88);
+      --text: #f3f6ff;
+      --muted: #9fb0d4;
+      --gold: #f5b921;
+      --gold-bright: #ffd55a;
+      --cyan: #24d2ff;
+      --violet: #9b4dff;
+      --border-subtle: rgba(120, 155, 255, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 18% 10%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.14), transparent 50%),
-        linear-gradient(165deg, #050814 0%, #0b122b 48%, #130e2b 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      margin: 0;
-      overflow-x: hidden;
+        radial-gradient(circle at 18% 12%, rgba(36, 210, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(155, 77, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(245, 185, 33, 0.08), transparent 50%),
+        linear-gradient(to right, rgba(88, 166, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(88, 166, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, auto, 32px 32px, 32px 32px;
+      padding: 18px 14px 70px;
     }
 
-    /* Тонкая неоновая сетка на фоне */
-    .neon-grid-bg {
-      background-size: 42px 42px;
-      background-image:
-        linear-gradient(to right, rgba(99, 179, 237, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+    .app { max-width: 780px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
     }
 
-    /* Логотип-искорка в шапке */
-    .logo-spark-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(14, 24, 58, 0.96), rgba(34, 18, 68, 0.96));
-      border: 1.5px solid rgba(255, 212, 59, 0.55);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(255, 212, 59, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 1.15rem;
+      color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(245, 185, 33, 0.22), rgba(155, 77, 255, 0.25));
+      border: 1.5px solid rgba(245, 185, 33, 0.65);
+      box-shadow: 0 0 18px rgba(245, 185, 33, 0.25);
     }
 
-    /* Бейдж версии 1.21.4 */
+    .brand-title {
+      font-size: 1.25rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #dbe7ff 55%, var(--gold-bright) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
     .version-pill {
-      background: rgba(20, 34, 74, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+      font-size: 0.82rem; font-weight: 700; color: var(--cyan);
+      background: rgba(36, 210, 255, 0.12);
+      border: 1px solid rgba(36, 210, 255, 0.45);
+      padding: 3px 10px; border-radius: 999px;
+      box-shadow: 0 0 14px rgba(36, 210, 255, 0.18);
     }
 
-    /* Панель вкладок в шапке */
-    .tabs-shell {
-      background: rgba(10, 15, 36, 0.85);
-      border: 1px solid rgba(99, 125, 212, 0.28);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
+    .nav-shell {
+      background: rgba(9, 14, 30, 0.9);
+      border: 1px solid rgba(155, 77, 255, 0.35);
+      border-radius: 16px; padding: 8px; margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(36, 210, 255, 0.08);
     }
 
-    .tab-btn {
-      position: relative;
-      border-radius: 14px;
-      color: #cbd5f5;
-      transition: all 0.2s ease;
-      cursor: pointer;
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .nav-btn {
+      appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 0.95rem;
+      font-weight: 700; padding: 10px 10px; border-radius: 11px;
+      cursor: pointer; transition: all 0.18s ease;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
 
-    .tab-btn:hover {
-      color: #ffffff;
-      background: rgba(56, 189, 248, 0.12);
+    .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+
+    .nav-btn.active {
+      color: #07101c;
+      background: linear-gradient(90deg, #2ce6ff 0%, #56b4ff 100%);
+      border-color: rgba(155, 240, 255, 0.8);
+      box-shadow: 0 0 18px rgba(44, 230, 255, 0.45);
     }
 
-    .tab-btn[aria-selected="true"] {
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.65), rgba(124, 58, 237, 0.62));
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), 0 0 24px rgba(168, 85, 247, 0.22);
+    .glow-card {
+      position: relative; border-radius: 18px; padding: 2px;
+      background: linear-gradient(135deg, rgba(36, 210, 255, 0.75), rgba(155, 77, 255, 0.65), rgba(245, 185, 33, 0.55));
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 26px rgba(36, 210, 255, 0.14);
+      margin-bottom: 18px;
     }
 
-    /* Светящиеся карточки с градиентной рамкой как на скриншоте */
-    .neon-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(16, 23, 54, 0.94) 0%, rgba(12, 16, 40, 0.96) 100%);
-      border-radius: 22px;
-      border: 1.5px solid transparent;
-      background-clip: padding-box;
-      box-shadow:
-        0 18px 42px rgba(2, 6, 23, 0.72),
-        0 0 26px rgba(56, 189, 248, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    .glow-card.gold-accent {
+      background: linear-gradient(135deg, rgba(245, 185, 33, 0.85), rgba(155, 77, 255, 0.55), rgba(36, 210, 255, 0.5));
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 185, 33, 0.14);
     }
 
-    .neon-card::before {
-      content: "";
-      position: absolute;
-      inset: -1.5px;
-      border-radius: 23px;
-      padding: 1.5px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.75), rgba(168, 85, 247, 0.55), rgba(255, 212, 59, 0.45));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+    .glow-card-inner {
+      background: linear-gradient(180deg, rgba(13, 20, 42, 0.97) 0%, rgba(8, 12, 26, 0.98) 100%);
+      border-radius: 16px; padding: 20px 18px;
     }
 
-    .neon-card-gold {
-      position: relative;
-      background: linear-gradient(165deg, rgba(20, 22, 56, 0.95) 0%, rgba(13, 15, 38, 0.97) 100%);
-      border-radius: 22px;
-      box-shadow:
-        0 18px 42px rgba(2, 6, 23, 0.75),
-        0 0 24px rgba(255, 212, 59, 0.15),
-        inset 0 1px 0 rgba(255, 224, 102, 0.12);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    .section-block { display: none; }
+    .section-block.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .neon-card-gold::before {
-      content: "";
-      position: absolute;
-      inset: -1.5px;
-      border-radius: 23px;
-      padding: 1.5px;
-      background: linear-gradient(140deg, rgba(255, 212, 59, 0.85), rgba(168, 85, 247, 0.45), rgba(56, 189, 248, 0.65));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+    .hero-box h1 { font-size: 1.65rem; margin-bottom: 8px; }
+    .hero-box p { color: var(--muted); font-size: 0.96rem; margin-bottom: 14px; }
+
+    .ip-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; background: rgba(6, 10, 22, 0.85);
+      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px;
     }
 
-    .clickable-surface {
-      cursor: pointer;
+    .ip-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cyan); font-weight: 700; font-size: 0.95rem;
     }
 
-    .clickable-surface:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 22px 48px rgba(2, 6, 23, 0.82),
-        0 0 32px rgba(56, 189, 248, 0.28),
-        0 0 24px rgba(168, 85, 247, 0.2);
+    .copy-btn {
+      appearance: none; border: 1px solid rgba(36, 210, 255, 0.5);
+      background: rgba(36, 210, 255, 0.14); color: var(--text);
+      font-weight: 700; font-size: 0.85rem; padding: 7px 12px;
+      border-radius: 9px; cursor: pointer; transition: all 0.15s ease;
     }
 
-    .clickable-surface:active {
-      transform: translateY(-1px);
+    .copy-btn:hover { background: rgba(36, 210, 255, 0.28); }
+        .tier-selector-label {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 10px; font-weight: 700;
     }
 
-    /* Золотой текст цены и заголовок привилегии */
-    .price-gold {
-      color: var(--gold);
-      text-shadow: 0 0 16px rgba(255, 212, 59, 0.35);
+    .tier-pills {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 18px;
     }
 
-    .priv-name-glow {
-      color: #60a5fa;
-      text-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
-      letter-spacing: 0.06em;
+    @media (min-width: 600px) {
+      .tier-pills { grid-template-columns: repeat(6, 1fr); }
     }
 
-    /* Кнопка «Оформить» — насыщенный янтарно-золотой градиент как на скриншоте */
-    .btn-order {
-      background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 52%, #f59e0b 100%);
-      color: #090d1b;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    .tier-pill {
+      appearance: none; background: rgba(16, 25, 52, 0.85);
+      border: 1px solid rgba(120, 155, 255, 0.25); color: var(--text);
+      border-radius: 10px; padding: 9px 6px; font-weight: 800;
+      font-size: 0.8rem; letter-spacing: 0.03em; cursor: pointer;
+      transition: all 0.15s ease; text-align: center;
     }
 
-    .btn-order:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.48);
+    .tier-pill:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+    .tier-pill.active {
+      color: #130d00;
+      background: linear-gradient(180deg, #ffd863 0%, #f5b014 100%);
+      border-color: #ffe89e;
+      box-shadow: 0 0 16px rgba(245, 185, 33, 0.45);
     }
 
-    .btn-order:active {
-      transform: translateY(0);
+    .perk-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(120, 155, 255, 0.16);
+      margin-bottom: 16px;
     }
 
-    /* Кнопка «Авто-донат ↗» — тёмно-синяя с неоновой окантовкой */
-    .btn-autodonate {
-      background: linear-gradient(180deg, rgba(24, 46, 86, 0.9) 0%, rgba(14, 27, 54, 0.95) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e2f1ff;
-      box-shadow: 0 6px 18px rgba(8, 18, 42, 0.6), inset 0 1px 0 rgba(125, 211, 252, 0.2);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-autodonate:hover {
-      border-color: #7dd3fc;
-      background: linear-gradient(180deg, rgba(31, 61, 112, 0.95) 0%, rgba(18, 35, 70, 0.98) 100%);
-      transform: translateY(-1px);
-    }
-
-    /* Кнопка-переключатель привилегии */
-    .priv-selector-btn {
-      background: rgba(14, 21, 49, 0.85);
-      border: 1px solid rgba(99, 125, 212, 0.3);
-      color: #cbd5e1;
-      transition: all 0.18s ease;
-      cursor: pointer;
-    }
-
-    .priv-selector-btn:hover {
-      border-color: rgba(255, 212, 59, 0.65);
-      color: #ffffff;
-    }
-
-    .priv-selector-btn.is-active {
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.85), rgba(88, 28, 135, 0.78));
-      border-color: rgba(255, 212, 59, 0.85);
-      color: #ffd43b;
-      box-shadow: 0 0 18px rgba(255, 212, 59, 0.22);
+    .perk-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.96rem; color: var(--text);
     }
 
     .spark-icon {
-      color: var(--gold);
-      filter: drop-shadow(0 0 8px rgba(255, 212, 59, 0.55));
-      flex-shrink: 0;
+      color: var(--gold-bright); flex-shrink: 0;
+      font-size: 0.95rem; line-height: 1.45;
     }
 
-    .divider-line {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.28), rgba(168, 85, 247, 0.28), transparent);
+    .priv-header-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
     }
 
-    /* Плавающая кнопка возврата наверх в правом нижнем углу */
-    .floating-up-btn {
-      background: rgba(16, 24, 56, 0.92);
-      border: 1px solid rgba(125, 211, 252, 0.38);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.2);
-      backdrop-filter: blur(10px);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+    .priv-kicker {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 3px;
     }
 
-    .floating-up-btn:hover {
-      transform: translateY(-2px);
-      border-color: #ffd43b;
+    .priv-name {
+      font-size: 1.45rem; font-weight: 900; letter-spacing: 0.04em;
+      color: #ffffff; display: inline-flex; align-items: center; gap: 7px;
+    }
+
+    .priv-price {
+      font-size: 1.55rem; font-weight: 900; color: var(--gold-bright);
+      text-shadow: 0 0 16px rgba(245, 185, 33, 0.35); white-space: nowrap;
+    }
+
+    .btn-order {
+      width: 100%; appearance: none; border: none; border-radius: 12px;
+      padding: 13px 18px; font-family: inherit; font-size: 1rem;
+      font-weight: 800; color: #160e00;
+      background: linear-gradient(180deg, #ffcb3d 0%, #f39c0a 100%);
+      box-shadow: 0 6px 20px rgba(243, 156, 10, 0.35);
+      cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn-order:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-autodonate {
+      width: 100%; display: flex; align-items: center; justify-content: center;
+      gap: 6px; text-decoration: none; border-radius: 12px; padding: 12px 18px;
+      font-size: 0.96rem; font-weight: 700; color: var(--text);
+      background: rgba(14, 24, 48, 0.9);
+      border: 1px solid rgba(36, 210, 255, 0.45);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-autodonate:hover {
+      border-color: var(--cyan); background: rgba(24, 40, 76, 0.95);
+    }
+
+    .commands-title {
+      font-size: 0.92rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--gold-bright);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+
+    .cmd-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .cmd-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.94rem; color: #dce6ff;
+    }
+
+    .links-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .social-link-card {
+      display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: var(--text);
+      background: rgba(15, 24, 50, 0.9);
+      border: 1px solid rgba(120, 155, 255, 0.28);
+      border-radius: 13px; padding: 15px 16px; font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .social-link-card:hover {
+      border-color: var(--cyan); transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(36, 210, 255, 0.18);
+    }
+
+    .social-sub {
+      display: block; font-size: 0.82rem; color: var(--muted);
+      font-weight: 500; margin-top: 2px;
+    }
+
+    .arrow-badge { color: var(--gold-bright); font-size: 1.15rem; font-weight: 800; }
+
+    .scroll-top-btn {
+      position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px;
+      border-radius: 12px; border: 1px solid rgba(120, 155, 255, 0.35);
+      background: rgba(15, 23, 46, 0.92); color: var(--text);
+      font-size: 1.15rem; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      display: grid; place-items: center; z-index: 20;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(5px); display: none; align-items: center;
+      justify-content: center; padding: 16px; z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%; max-width: 430px; background: #0d1429;
+      border: 1px solid rgba(245, 185, 33, 0.65); border-radius: 16px;
+      padding: 22px 20px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-card h3 { font-size: 1.25rem; margin-bottom: 6px; color: var(--gold-bright); }
+    .modal-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+    .modal-input {
+      width: 100%; background: #070b17;
+      border: 1px solid rgba(120, 155, 255, 0.35); border-radius: 10px;
+      padding: 11px 12px; color: var(--text); font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    .btn-secondary {
+      appearance: none; background: transparent;
+      border: 1px solid rgba(120, 155, 255, 0.3); color: var(--muted);
+      border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
-<body class="neon-grid-bg px-4 pt-5 pb-20 sm:px-6 sm:pt-7">
-  <div class="mx-auto w-full max-w-2xl">
-
-    <!-- ШАПКА САЙТА: логотип-искорка, SPARK WORLD, бейдж 1.21.4 и три вкладки -->
-    <header id="topHeader" class="sticky top-2 z-30 mb-6 rounded-3xl bg-[#070b1a]/85 p-3 backdrop-blur-md border border-indigo-400/20 shadow-2xl">
-      <div class="flex items-center justify-between gap-3 px-1 pb-3">
-        <button
-          type="button"
-          data-nav-tab="main"
-          class="flex items-center gap-3 text-left focus:outline-none group"
-          aria-label="SPARK WORLD — перейти в раздел Главное"
-        >
-          <div class="logo-spark-box">
-            <!-- Векторный логотип-искорка -->
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#FFD43B" />
-              <circle cx="18.5" cy="5.5" r="1.5" fill="#7DD3FC" />
-              <circle cx="5.5" cy="18.5" r="1.2" fill="#C084FC" />
-            </svg>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xl sm:text-2xl font-black tracking-wider text-[#facc15] drop-shadow-[0_0_12px_rgba(250,204,21,0.35)]">
-              SPARK WORLD
-            </span>
-            <span class="version-pill rounded-lg px-2.5 py-0.5 text-xs font-bold tracking-wide">
-              1.21.4
-            </span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Три кнопки-вкладки переключения разделов -->
-      <nav aria-label="Разделы сайта" role="tablist" class="tabs-shell grid grid-cols-3 gap-1.5 rounded-2xl p-1.5">
-        <button
-          type="button"
-          role="tab"
-          id="tab-main"
-          aria-controls="section-main"
-          aria-selected="true"
-          data-nav-tab="main"
-          class="tab-btn flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2.5 text-xs sm:text-sm font-bold"
-        >
-          <span class="spark-icon text-sm" aria-hidden="true">✨</span>
-          <span>Главное</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="tab-donate"
-          aria-controls="section-donate"
-          aria-selected="false"
-          data-nav-tab="donate"
-          class="tab-btn flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2.5 text-xs sm:text-sm font-bold"
-        >
-          <span class="spark-icon text-sm" aria-hidden="true">✨</span>
-          <span>Донат</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="tab-links"
-          aria-controls="section-links"
-          aria-selected="false"
-          data-nav-tab="links"
-          class="tab-btn flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2.5 text-xs sm:text-sm font-bold"
-        >
-          <span class="spark-icon text-sm" aria-hidden="true">✨</span>
-          <span>Ссылки</span>
-        </button>
-      </nav>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo-badge">✦</div>
+      <div class="brand-title">SPARK WORLD</div>
+      <div class="version-pill">1.21.4</div>
     </header>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ: все три раздела отображаются для плавного скролла и могут фокусироваться/переключаться вкладками -->
-    <main class="space-y-8">
+    <div class="nav-shell">
+      <nav class="nav-tabs" aria-label="Разделы сайта">
+        <button type="button" class="nav-btn" data-tab="home">✨ Главное</button>
+        <button type="button" class="nav-btn active" data-tab="donate">✨ Донат</button>
+        <button type="button" class="nav-btn" data-tab="links">✨ Ссылки</button>
+      </nav>
+    </div>
 
-      <!-- РАЗДЕЛ 1: ГЛАВНОЕ -->
-      <section id="section-main" aria-labelledby="heading-main" class="scroll-mt-36 space-y-4">
-        <div
-          role="button"
-          tabindex="0"
-          data-action-switch="donate"
-          class="neon-card clickable-surface p-6 sm:p-7"
-          aria-label="SPARK WORLD 1.21.4 — перейти к привилегиям в разделе Донат"
-        >
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ffd43b]">
-              <span class="spark-icon" aria-hidden="true">✨</span>
-              <span>Главное</span>
-            </div>
-            <span class="version-pill rounded-lg px-3 py-1 text-xs font-bold">
-              Версия 1.21.4
-            </span>
-          </div>
-
-          <h1 id="heading-main" class="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            SPARK WORLD
-          </h1>
-          <p class="mt-2.5 text-sm sm:text-base text-[#a5b4fc]/90 leading-relaxed">
-            Добро пожаловать на сервер <strong class="text-white">SPARK WORLD</strong> версии <strong class="text-[#7dd3fc]">1.21.4</strong>. Выбирай подходящую привилегию в разделе доната, подключайся к сообществу и следи за обновлениями проекта.
-          </p>
-
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-indigo-400/15">
-            <span class="text-xs sm:text-sm font-medium text-[#9aa7cc]">
-              Нажми на блок, чтобы открыть список привилегий →
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 px-3.5 py-1.5 text-xs font-bold text-[#ffd43b]">
-              <span>✨ Перейти к донату</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Быстрые кликабельные карточки перехода из «Главного» -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div
-            role="button"
-            tabindex="0"
-            data-action-switch="donate"
-            class="neon-card clickable-surface p-5 flex items-center justify-between gap-3"
-          >
+    <section id="section-home" class="section-block">
+      <div class="glow-card">
+        <div class="glow-card-inner hero-box">
+          <h1>Spark World • 1.21.4</h1>
+          <p>Сервер Minecraft с шестиуровневой системой привилегий, авто-донатом и активным комьюнити.</p>
+          <div class="ip-row">
             <div>
-              <div class="text-xs font-bold text-[#ffd43b] flex items-center gap-1.5">
-                <span>✨</span>
-                <span>ПРИВИЛЕГИИ</span>
-              </div>
-              <div class="mt-1 text-base font-extrabold text-white">6 уровней доната</div>
-              <div class="text-xs text-[#9aa7cc] mt-0.5">От KNIGHT (50₽) до MODERTAOR (1500₽)</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 2px;">Авто-донат и портал сервера</div>
+              <div class="ip-value">sparkworlds.millida.trade</div>
             </div>
-            <span class="text-xl font-bold text-[#ffd43b]" aria-hidden="true">→</span>
+            <button type="button" class="copy-btn" id="copyAddressBtn">Скопировать адрес</button>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="switchTab('donate')">Перейти к привилегиям →</button>
+            <button type="button" class="copy-btn" onclick="switchTab('links')">Открыть ссылки →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-donate" class="section-block active">
+      <div class="glow-card">
+        <div class="glow-card-inner">
+          <div class="tier-selector-label">Выбор привилегии</div>
+          <div class="tier-pills" id="tierPills">
+            <button type="button" class="tier-pill" data-tier="KNIGHT">KNIGHT</button>
+            <button type="button" class="tier-pill" data-tier="LORD">LORD</button>
+            <button type="button" class="tier-pill" data-tier="PALADIN">PALADIN</button>
+            <button type="button" class="tier-pill" data-tier="DUKE">DUKE</button>
+            <button type="button" class="tier-pill" data-tier="KING">KING</button>
+            <button type="button" class="tier-pill active" data-tier="MODERTAOR">MODERTAOR</button>
           </div>
 
-          <div
-            role="button"
-            tabindex="0"
-            data-action-switch="links"
-            class="neon-card clickable-surface p-5 flex items-center justify-between gap-3"
-          >
+          <ul class="perk-list" id="perkList"></ul>
+
+          <div class="priv-header-row">
             <div>
-              <div class="text-xs font-bold text-[#7dd3fc] flex items-center gap-1.5">
-                <span>✨</span>
-                <span>СООБЩЕСТВО</span>
-              </div>
-              <div class="mt-1 text-base font-extrabold text-white">Ссылки проекта</div>
-              <div class="text-xs text-[#9aa7cc] mt-0.5">Авто-донат, Discord и ВКонтакте</div>
-            </div>
-            <span class="text-xl font-bold text-[#7dd3fc]" aria-hidden="true">→</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- РАЗДЕЛ 2: ДОНАТ -->
-      <section id="section-donate" aria-labelledby="heading-donate" class="scroll-mt-36 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="heading-donate" class="flex items-center gap-2 text-lg sm:text-xl font-extrabold tracking-wide text-white">
-            <span class="spark-icon" aria-hidden="true">✨</span>
-            <span>ДОНАТ — ПРИВИЛЕГИИ</span>
-          </h2>
-          <span class="text-xs text-[#9aa7cc]">Выберите привилегию</span>
-        </div>
-
-        <!-- Переключатель всех шести привилегий -->
-        <div
-          role="tablist"
-          aria-label="Список привилегий"
-          class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
-          id="privilegeSelector"
-        >
-          <button type="button" role="tab" data-priv-id="KNIGHT" aria-selected="false" class="priv-selector-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">KNIGHT</span>
-            <span class="text-xs font-bold text-[#ffd43b]">50₽</span>
-          </button>
-
-          <button type="button" role="tab" data-priv-id="LORD" aria-selected="false" class="priv-selector-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">LORD</span>
-            <span class="text-xs font-bold text-[#ffd43b]">250₽</span>
-          </button>
-
-          <button type="button" role="tab" data-priv-id="PALADIN" aria-selected="false" class="priv-selector-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">PALADIN</span>
-            <span class="text-xs font-bold text-[#ffd43b]">500₽</span>
-          </button>
-
-          <button type="button" role="tab" data-priv-id="DUKE" aria-selected="false" class="priv-selector-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">DUKE</span>
-            <span class="text-xs font-bold text-[#ffd43b]">800₽</span>
-          </button>
-
-          <button type="button" role="tab" data-priv-id="KING" aria-selected="false" class="priv-selector-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">KING</span>
-            <span class="text-xs font-bold text-[#ffd43b]">1050₽</span>
-          </button>
-
-          <button type="button" role="tab" data-priv-id="MODERTAOR" aria-selected="true" class="priv-selector-btn is-active rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold tracking-wide">MODERTAOR</span>
-            <span class="text-xs font-bold text-[#ffd43b]">1500₽</span>
-          </button>
-        </div>
-
-        <!-- Главная активная карточка привилегии в стиле скриншота -->
-        <article id="activePrivilegeCard" class="neon-card p-6 sm:p-7">
-          <ul id="privFeaturesList" class="space-y-3 text-sm sm:text-[15px] text-[#e6edf8]">
-            <!-- Заполняется скриптом из данных выбранной привилегии -->
-          </ul>
-
-          <div class="divider-line my-6"></div>
-
-          <div class="flex items-end justify-between gap-4 mb-5">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-widest text-[#94a3b8]">
-                ПРИВИЛЕГИЯ
-              </div>
-              <div id="privTitleDisplay" class="mt-1 flex items-center gap-2 text-2xl sm:text-3xl font-black priv-name-glow">
-                <span>MODERTAOR</span>
-                <span class="spark-icon text-xl" aria-hidden="true">✨</span>
+              <div class="priv-kicker">ПРИВИЛЕГИЯ</div>
+              <div class="priv-name">
+                <span id="privTitle">MODERTAOR</span>
+                <span class="spark-icon">✦</span>
               </div>
             </div>
-            <div id="privPriceDisplay" class="text-2xl sm:text-3xl font-black price-gold">
-              1500р
-            </div>
+            <div class="priv-price" id="privPrice">1500р</div>
           </div>
 
-          <div class="space-y-3">
-            <button
-              type="button"
-              id="btnCheckoutPrivilege"
-              class="btn-order w-full rounded-2xl py-3.5 px-5 text-sm sm:text-base font-extrabold tracking-wide cursor-pointer"
-            >
-              Оформить
-            </button>
+          <button type="button" class="btn-order" id="openOrderModal">Оформить</button>
+          <a class="btn-autodonate" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">
+            <span>Авто-донат</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
 
-            <a
-              href="https://sparkworlds.millida.trade"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-autodonate flex w-full items-center justify-center gap-1.5 rounded-2xl py-3.5 px-5 text-sm sm:text-base font-bold no-underline"
-            >
-              <span>Авто-донат</span>
-              <span aria-hidden="true">↗</span>
+      <div class="glow-card gold-accent">
+        <div class="glow-card-inner">
+          <div class="commands-title">
+            <span>✦</span>
+            <span>ВОЗМОЖНОСТИ И КОМАНДЫ</span>
+          </div>
+          <ul class="cmd-list" id="cmdList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-links" class="section-block">
+      <div class="glow-card">
+        <div class="glow-card-inner">
+          <div class="commands-title">
+            <span>✦</span>
+            <span>ССЫЛКИ ПРОЕКТА</span>
+          </div>
+          <div class="links-grid">
+            <a class="social-link-card" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span>Авто-донат Spark World</span>
+                <span class="social-sub">sparkworlds.millida.trade</span>
+              </div>
+              <span class="arrow-badge">↗</span>
+            </a>
+
+            <a class="social-link-card" href="https://discord.gg/PhgcGHmZ4F" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span>Discord сервер</span>
+                <span class="social-sub">discord.gg/PhgcGHmZ4F</span>
+              </div>
+              <span class="arrow-badge">↗</span>
+            </a>
+
+            <a class="social-link-card" href="https://vk.ru/sparkworldmine" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span>Сообщество ВКонтакте</span>
+                <span class="social-sub">vk.ru/sparkworldmine</span>
+              </div>
+              <span class="arrow-badge">↗</span>
             </a>
           </div>
-        </article>
+        </div>
+      </div>
+    </section>
+  </div>
 
-      <html></html>
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" title="Наверх">↑</button>
+
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Оформление привилегии</h3>
+      <p id="modalDesc">Выбрано: MODERTAOR (1500р). Введите никнейм игрока и перейдите в авто-донат.</p>
+      <input type="text" class="modal-input" id="playerNickInput" placeholder="Ваш игровой ник (например, Steve)" maxlength="24" />
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeModalBtn">Отмена</button>
+        <a class="copy-btn" id="goAutoDonateLink" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center;">
+          Перейти к оплате ↗
+        </a>
+      </div>
+    </div>
+  </div>
+    <script>
+    const PRIVILEGES = {
+      KNIGHT: {
+        price: "50р",
+        perks: [
+          "Стартовая привилегия на сервере Spark World 1.21.4",
+          "Выделенный префикс KNIGHT в чате и табе",
+          "Базовый набор предметов и стартовые бонусы",
+          "Доступ к полезным игровым командам"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Базовые команды телепортации и помощи — /kit knight",
+          "Открытие виртуального верстака и эндер-сундука",
+          "Повышенный лимит точек дома"
+        ]
+      },
+      LORD: {
+        price: "250р",
+        perks: [
+          "Привилегия LORD с расширенным функционалом",
+          "Заметный префикс LORD и цветные сообщения в чате",
+          "Улучшенный набор предметов и бонусы выживания",
+          "Больше слотов регионов и точек дома"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Наборы привилегии — /kit lord",
+          "Доступ к очистке дропа и быстрым командам удобства",
+          "Расширенные лимиты приватов и точек"
+        ]
+      },
+      PALADIN: {
+        price: "500р",
+        perks: [
+          "Привилегия PALADIN с режимом полёта",
+          "Красивый префикс PALADIN и приоритет на сервере",
+          "Усиленный набор снаряжения и ресурсов",
+          "Дополнительные возможности для строительства и выживания"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Режим полёта на сервере — /fly",
+          "Набор снаряжения — /kit paladin",
+          "Доступ к восстановлению здоровья и сытости"
+        ]
+      },
+      DUKE: {
+        price: "800р",
+        perks: [
+          "Продвинутая привилегия DUKE для активных игроков",
+          "Статусный префикс DUKE и расширенные права",
+          "Богатый набор предметов и регулярные бонусы",
+          "Увеличенные лимиты регионов и точек дома"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Набор привилегии — /kit duke",
+          "Расширенные команды управления инвентарём и телепортацией",
+          "Повышенные лимиты на приваты и варпы"
+        ]
+      },
+      KING: {
+        price: "1050р",
+        perks: [
+          "Высокий уровень привилегии KING",
+          "Королевский префикс KING и расширенные возможности",
+          "Топовый набор предметов и бонусов",
+          "Максимальные игровые лимиты перед уровнем модерации"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Набор привилегии — /kit king",
+          "Расширенные команды удобства и взаимодействия",
+          "Максимальные лимиты точек дома и регионов"
+        ]
+      },
+      MODERTAOR: {
+        price: "1500р",
+        perks: [
+          "Доступ ко всем командам сервера",
+          "Личная роль в группе сервера",
+          "Уведомления анти-чита",
+          "Доступ ко всем регионам сервера, включая спавн",
+          "Возможность выдавать бан - /ban",
+          "Доступ к консоли сервера",
+          "Возможность рассматривать жалобы на донатеров"
+        ],
+        commands: [
+          "Вам будут доступны команды",
+          "Временно заблокировать игрока - /tempban (До 14 дней)",
+          "Временно выдать мут игроку - /tempmute (До 14 дней)",
+          "Посадить"
+        ]
+      }
+    };
+
+    let currentTier = "MODERTAOR";
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".section-block").
+               sec.classList.toggle("active", sec.id === `section-${tabName}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPrivilege(tierName) {
+      const data = PRIVILEGES[tierName];
+      if (!data) return;
+      currentTier = tierName;
+
+      document.querySelectorAll(".tier-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.tier === tierName);
+      });
+
+      document.getElementById("privTitle").textContent = tierName;
+      document.getElementById("privPrice").textContent = data.price;
+
+      const perkList = document.getElementById("perkList");
+      perkList.innerHTML = data.perks
+        .map(
+          (text) => `
+          <li class="perk-item">
+            <span class="spark-icon">✦</span>
+            <span>${text}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      const cmdList = document.getElementById("cmdList");
+      cmdList.innerHTML = data.commands
+        .map(
+          (cmd) => `
+          <li class="cmd-item">
+            <span class="spark-icon">✦</span>
+            <span>${cmd}</span>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".tier-pill").forEach((pill) => {
+      pill.addEventListener("click", () => renderPrivilege(pill.dataset.tier));
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const copyBtn = document.getElementById("copyAddressBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("sparkworlds.millida.trade");
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Скопировано!";
+        setTimeout(() => {
+          copyBtn.textContent = prev;
+        }, 1600);
+      } catch (_) {
+        copyBtn.textContent = "sparkworlds.millida.trade";
+      }
+    });
+
+    const modal = document.getElementById("orderModal");
+    const openModalBtn = document.getElementById("openOrderModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalDesc = document.getElementById("modalDesc");
+    const nickInput = document.getElementById("playerNickInput");
+
+    openModalBtn.addEventListener("click", () => {
+      const price = PRIVILEGES[currentTier]?.price || "";
+      modalDesc.textContent = `Выбрано: ${currentTier} (${price}). Введите никнейм и перейдите на страницу авто-доната.`;
+      modal.classList.add("open");
+      nickInput.focus();
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    renderPrivilege(currentTier);
+  </script>
+</body>
+</html>
