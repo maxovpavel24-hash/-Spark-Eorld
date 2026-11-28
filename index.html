@@ -1,414 +1,310 @@
-
 <!DOCTYPE html>
-<html lang="ru" class="dark scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spark World ✨ Minecraft Сервер 1.21.4</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    // Настройка цветовых токенов, шрифтов и свечений под стиль Spark World
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            pixel: ['"Press Start 2P"', 'monospace'],
-          },
-          colors: {
-            sparkCyan: '#00e5ff',
-            sparkAmber: '#ffb703',
-            sparkOrange: '#ff7b00',
-            indigoVoid: '#090c18',
-            indigoCard: '#111629',
-            indigoBorder: '#1f2947',
-          },
-          boxShadow: {
-            sparkGlow:
-              '0 0 28px -4px rgba(0, 229, 255, 0.28), 0 0 24px -8px rgba(255, 183, 3, 0.22)',
-            amberHard: '0 4px 0 0 #b45309',
-            cyanHard: '0 4px 0 0 #0e7490',
-          },
-        },
-      },
-    };
-  </script>
+  <title>Spark World — Сервер 1.21.4</title>
   <style>
-    /* Индиго-графитовый фон с мягким свечением циана и янтаря */
+    :root {
+      --bg: #0e1117;
+      --card: #161b22;
+      --border: #2a3241;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --accent: #58a6ff;
+      --accent-2: #3fb950;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #090c18;
-      color: #f8fafc;
-      font-family: 'Inter', system-ui, sans-serif;
-      background-image:
-        radial-gradient(circle at 18% 0%, rgba(0, 229, 255, 0.14), transparent 50%),
-        radial-gradient(circle at 85% 12%, rgba(255, 183, 3, 0.13), transparent 48%),
-        linear-gradient(to right, rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 183, 3, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
     }
 
-    @keyframes pulseSpark {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-      }
-      50% {
-        transform: scale(1.08) rotate(6deg);
-      }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
     }
 
-    .spark-float {
-      animation: pulseSpark 2.8s ease-in-out infinite;
+    nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
-    /* Компенсация высоты фиксированного меню при якорной прокрутке */
-    section[id] {
-      scroll-margin-top: 96px;
+    .nav-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-weight: 700;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-block:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 24px;
+    }
+
+    .main-box h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .main-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.12);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .clickable-block {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .clickable-block:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-action {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .links-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .link-btn span:last-child {
+      color: var(--accent);
+      font-size: 1.1rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-400/25 selection:text-amber-200">
+<body>
+  <div class="container">
+    <!-- НАВИГАЦИЯ ПО ТРЁМ РАЗДЕЛАМ -->
+    <nav>
+      <a class="nav-block" href="#main">Главное</a>
+      <a class="nav-block" href="#donate">Донат</a>
+      <a class="nav-block" href="#links">Ссылки</a>
+    </nav>
 
-  <!-- Верхнее навигационное меню -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090c18]/88 border-b border-indigo-900/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <!-- Логотип Spark World -->
-      <a
-        href="#home"
-        onclick="selectNav('home', event)"
-        class="flex items-center gap-3 text-left group focus:outline-none"
-        aria-label="Перейти к разделу Главное"
-      >
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00e5ff] via-[#ffb703] to-[#ff7b00] p-[2px] shadow-sparkGlow transition-transform duration-200 group-hover:scale-105">
-          <div class="w-full h-full bg-[#0d1122] rounded-[10px] flex items-center justify-center text-lg">
-            <span class="spark-float inline-block" aria-hidden="true">✨</span>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-pixel text-xs sm:text-sm tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#00e5ff] via-white to-[#ffb703]">
-              SPARK WORLD
-            </span>
-            <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-[#00e5ff] font-mono text-[11px] font-bold">
-              1.21.4
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">
-            Minecraft сервер ✨ версия 1.21.4
-          </p>
-        </div>
-      </a>
-
-      <!-- Главное меню: Главное, Донат, Ссылки -->
-      <nav
-        aria-label="Главное меню"
-        class="flex items-center gap-1 sm:gap-1.5 bg-[#10162b] p-1.5 rounded-2xl border border-indigo-800/70 w-full sm:w-auto justify-center"
-      >
-        <a
-          id="nav-home"
-          href="#home"
-          onclick="selectNav('home', event)"
-          aria-current="page"
-          class="nav-link px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] text-slate-950 shadow-sm"
-        >
-          <span>✨</span>
-          <span>Главное</span>
-        </a>
-        <a
-          id="nav-donate"
-          href="#donate"
-          onclick="selectNav('donate', event)"
-          class="nav-link px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-indigo-950/80"
-        >
-          <span>✨</span>
-          <span>Донат</span>
-        </a>
-        <a
-          id="nav-links"
-          href="#links"
-          onclick="selectNav('links', event)"
-          class="nav-link px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-indigo-950/80"
-        >
-          <span>✨</span>
-          <span>Ссылки</span>
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Основной контент страницы со всеми тремя разделами -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-20">
-
-    <!-- ==================== РАЗДЕЛ 1: ГЛАВНОЕ ==================== -->
-    <section id="home" aria-labelledby="heading-home" class="space-y-8">
-      <div class="relative rounded-3xl bg-gradient-to-br from-[#121933] via-[#0e1326] to-[#0a0e1c] border border-indigo-800/70 p-6 sm:p-10 shadow-sparkGlow overflow-hidden">
-        <!-- Декоративные свечения -->
-        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#ffb703]/10 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#00e5ff]/10 blur-3xl"></div>
-
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div class="space-y-5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-xs font-semibold text-cyan-200">
-              <span>✨</span>
-              <span>Сервер доступен • Версия 1.21.4</span>
-            </div>
-
-            <h1 id="heading-home" class="font-pixel text-xl sm:text-3xl lg:text-4xl leading-snug text-white">
-              SPARK <span class="text-[#00e5ff]">WORLD</span>
-              <span class="block text-sm sm:text-lg text-[#ffb703] mt-3">
-                ✨ MINECRAFT 1.21.4 ✨
-              </span>
-            </h1>
-
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Добро пожаловать на <strong class="text-white">Spark World</strong> — сервер Minecraft версии
-              <strong class="text-[#00e5ff]">1.21.4</strong>. Создавайте кланы, ставьте личные варпы, развивайте
-              внутриигровую экономику и играйте в стабильном мире без лагов.
-            </p>
-
-            <!-- Блок IP-адреса сервера с кнопкой копирования -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#090c18] border border-cyan-400/40">
-                <div>
-                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">IP адрес сервера (1.21.4)</span>
-                  <span id="server-ip" class="font-mono text-sm sm:text-base font-bold text-[#00e5ff] select-all">
-                    80.242.59.112:25566
-                  </span>
-                </div>
-                <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-[#ffb703] font-mono text-xs font-bold">
-                  1.21.4
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onclick="copyServerIp()"
-                class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#ffb703] to-[#ff7b00] hover:from-[#ffc633] hover:to-[#ff8f26] text-slate-950 font-extrabold text-sm shadow-amberHard active:translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2 shrink-0"
-              >
-                <span>✨</span>
-                <span id="copy-btn-text">Копировать IP</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Карточка статуса сервера -->
-          <div class="w-full lg:w-80 rounded-2xl bg-[#090c18]/90 border border-indigo-800/80 p-5 space-y-4 shrink-0">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Статус мира</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00e5ff]">
-                <span aria-hidden="true">✨</span>
-                <span>Онлайн</span>
-              </span>
-            </div>
-
-            <div class="flex items-baseline justify-between border-b border-indigo-900/80 pb-3">
-              <span class="text-3xl font-extrabold text-white">
-                <span id="online-count">164</span><span class="text-base font-normal text-slate-500">/250</span>
-              </span>
-              <span class="text-xs text-amber-300 font-semibold">✨ Игроков онлайн</span>
-            </div>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center justify-between">
-                <span class="text-slate-400">Сервер:</span>
-                <span class="font-semibold text-white">Spark World ✨</span>
-              </li>
-              <li class="flex items-center justify-between">
-                <span class="text-slate-400">Версия:</span>
-                <span class="font-mono font-bold text-[#00e5ff]">1.21.4</span>
-              </li>
-              <li class="flex items-center justify-between">
-                <span class="text-slate-400">Авто-донат:</span>
-                <a
-                  href="https://sparkworlds.millida.trade"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-semibold text-[#ffb703] hover:underline"
-                >
-                  sparkworlds.millida.trade
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <!-- РАЗДЕЛ 1: ГЛАВНОЕ -->
+    <section id="main">
+      <h2 class="section-title">Главное</h2>
+      <div class="main-box clickable-block" data-target="#donate" title="Нажми, чтобы перейти к донату">
+        <h1>Spark World</h1>
+        <p>Сервер Minecraft с привилегиями, авто-донатом и активным сообществом. Нажми на блок, чтобы перейти к списку привилегий.</p>
+        <span class="version-badge">Версия сервера: 1.21.4</span>
       </div>
+    </section>
 
-      <!-- Обзор возможностей сервера: кланы, варпы, экономика, стабильная работа 1.21.4 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="rounded-2xl bg-[#111629] border border-indigo-800/60 hover:border-[#00e5ff]/60 p-5 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-lg mb-3.5">
-            ✨
+    <!-- РАЗДЕЛ 2: ДОНАТ (ВСЕ ПРИВИЛЕГИИ) -->
+    <section id="donate">
+      <h2 class="section-title">Донат — Привилегии</h2>
+      <div class="grid">
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>KNIGHT</h3>
+            <div class="price">50 ₽</div>
+            <p>Стартовая привилегия с базовыми командами и набором предметов.</p>
           </div>
-          <h2 class="text-base font-bold text-white mb-1.5">Кланы</h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Собирайте команду союзников, создавайте клан, развивайте позиции и участвуйте в совместных активностях.
-          </p>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
         </div>
 
-        <div class="rounded-2xl bg-[#111629] border border-indigo-800/60 hover:border-[#ffb703]/60 p-5 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-lg mb-3.5">
-            ✨
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>LORD</h3>
+            <div class="price">250 ₽</div>
+            <p>Расширенные возможности, команды и бонусные наборы.</p>
           </div>
-          <h2 class="text-base font-bold text-white mb-1.5">Варпы</h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Удобные точки перемещения для баз, магазинов и общественных локаций, чтобы быстро добираться до нужных мест.
-          </p>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
         </div>
 
-        <div class="rounded-2xl bg-[#111629] border border-indigo-800/60 hover:border-[#00e5ff]/60 p-5 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-lg mb-3.5">
-            ✨
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>PALADIN</h3>
+            <div class="price">500 ₽</div>
+            <p>Усиленный набор команд, полёт и дополнительные удобства.</p>
           </div>
-          <h2 class="text-base font-bold text-white mb-1.5">Экономика</h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Продуманный игровой баланс, торговля между игроками и развитие ресурсов с ценностью каждого предмета.
-          </p>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
         </div>
 
-        <div class="rounded-2xl bg-[#111629] border border-indigo-800/60 hover:border-[#ffb703]/60 p-5 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-lg mb-3.5">
-            ✨
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>DUKE</h3>
+            <div class="price">800 ₽</div>
+            <p>Продвинутые возможности и расширенные наборы предметов.</p>
           </div>
-          <h2 class="text-base font-bold text-white mb-1.5">Стабильная работа 1.21.4</h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Оптимизированный сервер на версии 1.21.4 с плавным откликом, анти-читом и круглосуточной доступностью.
-          </p>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
+        </div>
+
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>KING</h3>
+            <div class="price">1050 ₽</div>
+            <p>Высокий статус, расширенные права и крутые бонусы.</p>
+          </div>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
+        </div>
+
+        <div class="card clickable-block" data-href="https://sparkworlds.millida.trade">
+          <div>
+            <h3>MODERTAOR</h3>
+            <div class="price">1500 ₽</div>
+            <p>Максимальный уровень привилегий с расширенными функциями.</p>
+          </div>
+          <a class="card-action" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">Купить на сайте →</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 2: ДОНАТ ==================== -->
-    <section id="donate" aria-labelledby="heading-donate" class="space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#ffb703]">✨ Привилегии сервера</span>
-          <h2 id="heading-donate" class="font-pixel text-lg sm:text-2xl text-white mt-2">
-            ДОНАТ <span class="text-[#00e5ff]">SPARK WORLD</span> ✨
-          </h2>
-          <p class="text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl">
-            Сначала указаны возможности и команды привилегии, а ниже — название, цена и кнопки оформления или перехода на авто-донат
-            <a
-              href="https://sparkworlds.millida.trade"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#ffb703] hover:underline font-medium"
-            >
-              https://sparkworlds.millida.trade
-            </a>.
-          </p>
-        </div>
-
-        <a
-          href="https://sparkworlds.millida.trade"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#111629] hover:bg-indigo-950 border border-amber-400/50 text-xs sm:text-sm font-bold text-[#ffb703] transition-colors shrink-0"
-        >
-          <span>✨</span>
-          <span>sparkworlds.millida.trade</span>
-          <span aria-hidden="true">↗</span>
+    <!-- РАЗДЕЛ 3: ССЫЛКИ -->
+    <section id="links">
+      <h2 class="section-title">Ссылки</h2>
+      <div class="links-list">
+        <a class="link-btn" href="https://sparkworlds.millida.trade" target="_blank" rel="noopener noreferrer">
+          <span>Авто-донат (sparkworlds.millida.trade)</span>
+          <span>→</span>
+        </a>
+        <a class="link-btn" href="https://discord.gg/PhgcGHmZ4F" target="_blank" rel="noopener noreferrer">
+          <span>Discord сервера</span>
+          <span>→</span>
+        </a>
+        <a class="link-btn" href="https://vk.ru/sparkworldmine" target="_blank" rel="noopener noreferrer">
+          <span>ВКонтакте (sparkworldmine)</span>
+          <span>→</span>
+        </a>
+        <a class="link-btn" href="#main">
+          <span>Наверх к Главному</span>
+          <span>↑</span>
         </a>
       </div>
+    </section>
+  </div>
 
-      <!-- 6 привилегий: сверху возможности/команды, ниже название, цена и кнопки -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <script>
+    document.querySelectorAll(".clickable-block").forEach((block) => {
+      block.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
 
-        <!-- 1. MODERTAOR — 1500р -->
-        <article class="flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#171d38] to-[#111629] border-2 border-[#00e5ff]/65 p-6 shadow-sparkGlow transition-all duration-200">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#00e5ff] mb-3 flex items-center gap-1.5">
-              <span>✨</span>
-              <span>Возможности и команды</span>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-100">
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Доступ ко всем командам сервера</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Личная роль в группе сервера</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Уведомления анти-чита</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Доступ ко всем регионам сервера, включая спавн</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Возможность выдавать бан - /ban</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Доступ к консоли сервера</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#00e5ff] shrink-0" aria-hidden="true">✨</span>
-                <span>Возможность рассматривать жалобы на донатеров</span>
-              </li>
-            </ul>
-          </div>
+        const internalTarget = block.getAttribute("data-target");
+        const externalHref = block.getAttribute("data-href");
 
-          <div class="mt-6 pt-4 border-t border-cyan-400/30 space-y-3">
-            <div class="flex items-baseline justify-between gap-2">
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-cyan-300/80">Привилегия</div>
-                <div class="font-pixel text-xs sm:text-sm text-[#00e5ff] mt-0.5">MODERTAOR ✨</div>
-              </div>
-              <div class="font-pixel text-xs sm:text-sm text-[#ffb703]">1500р</div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onclick="openDonateModal('MODERTAOR', '1500р')"
-                class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#ffb703] to-[#ff7b00] hover:from-[#ffc633] hover:to-[#ff8f26] text-slate-950 font-extrabold text-xs transition-all cursor-pointer text-center"
-              >
-                Оформить
-              </button>
-              <a
-                href="https://sparkworlds.millida.trade"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="py-2.5 px-3 rounded-xl bg-cyan-500/15 hover:bg-[#00e5ff] text-cyan-200 hover:text-slate-950 border border-cyan-400/40 font-bold text-xs transition-all flex items-center justify-center gap-1"
-              >
-                <span>Авто-донат</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. KING — 1050р -->
-        <article class="flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#161f3d] to-[#111629] border-2 border-amber-400/65 p-6 shadow-sparkGlow transition-all duration-200">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#ffb703] mb-3 flex items-center gap-1.5">
-              <span>✨</span>
-              <span>Возможности и команды</span>
-            </div>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-100">
-              <li class="flex items-start gap-2">
-                <span class="text-[#ffb703] shrink-0" aria-hidden="true">✨</span>
-                <span>Вам будут доступны команды</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#ffb703] shrink-0" aria-hidden="true">✨</span>
-                <span>Временно заблокировать игрока - /tempban (До 14 дней)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#ffb703] shrink-0" aria-hidden="true">✨</span>
-                <span>Временно выдать мут игроку - /tempmute (До 14 дней)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#ffb703] shrink-0" aria-hidden="true">✨</span>
-                <span>Посадить
-                <html></html>
+        if (internalTarget) {
+          const el = document.querySelector(internalTarget);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        } else if (externalHref) {
+          window.open(externalHref, "_blank", "noopener,noreferrer");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
