@@ -36,8 +36,7 @@
       background-size: auto, auto, auto, 32px 32px, 32px 32px;
       padding: 18px 14px 70px;
     }
-
-    .app { max-width: 780px; margin: 0 auto; }
+        .app { max-width: 780px; margin: 0 auto; }
 
     .topbar {
       display: flex; align-items: center; justify-content: center;
@@ -270,8 +269,7 @@
     }
 
     .arrow-badge { color: var(--gold-bright); font-size: 1.15rem; font-weight: 800; }
-
-    .scroll-top-btn {
+        .scroll-top-btn {
       position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px;
       border-radius: 12px; border: 1px solid rgba(120, 155, 255, 0.35);
       background: rgba(15, 23, 46, 0.92); color: var(--text);
@@ -348,8 +346,7 @@
         </div>
       </div>
     </section>
-
-    <section id="section-donate" class="section-block active">
+        <section id="section-donate" class="section-block active">
       <div class="glow-card">
         <div class="glow-card-inner">
           <div class="tier-selector-label">Выбор привилегии</div>
@@ -542,15 +539,14 @@
         ]
       }
     };
-
-    let currentTier = "MODERTAOR";
+          let currentTier = "MODERTAOR";
 
     function switchTab(tabName) {
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
-      document.querySelectorAll(".section-block").
-               sec.classList.toggle("active", sec.id === `section-${tabName}`);
+      document.querySelectorAll(".section-block").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `section-${tabName}`);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
